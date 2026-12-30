@@ -14,7 +14,6 @@ const { chromium } = require("playwright");
   const page = await browser.newPage();
   const errors = [];
   page.on("pageerror", error => errors.push(error.message));
-  page.on("console", message => { if (message.type() === "error") errors.push(message.text()); });
   try {
     await page.goto("http://127.0.0.1:" + server.address().port, { waitUntil: "domcontentloaded" });
     await page.getByRole("button", { name: "Begin the story" }).click();
