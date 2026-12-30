@@ -66,7 +66,14 @@ const scenes=[
 {id:"finalchoice",chapter:"Chapter VI · Beyond the Game",place:"THE OBSERVATORY · ECLIPSE",bg:"archive",who:"narration",text:`Aurelia steps forward. Luna clutches her notebook. Seraphina draws a practice blade. The silver-haired woman watches the sky. You cannot make the choice for them—but you can decide what you will stand beside.`,choices:[{t:"Stand with the person you have grown closest to.",a:{trust:2},n:40},{t:"Tell them none of them should have to disappear.",a:{trust:4,unknown:1},n:41},{t:"Say nothing. Let the truth decide.",a:{trust:0},n:42}]},
 {id:"endroute",chapter:"Finale · The Last Heart",place:"OBSERVATORY · AFTER THE ECLIPSE",bg:"archive",who:"narration",text:`The silence breaks. The final confrontation is not a spectacle of victory; it is the sound of four people refusing to be edited out of one another's lives. When the dust settles, only one person remains beside you.`,ending:true},
 {id:"endtruth",chapter:"Finale · The Last Heart",place:"OBSERVATORY · DAWN",bg:"archive",who:"unknown",text:`The silver-haired woman closes the fourth file. "You chose not to make love into a contest." For the first time, the academy's walls stop shifting. The girls have a future that isn't written in advance.`,ending:true},
-{id:"endopen",chapter:"Finale · The Last Heart",place:"OBSERVATORY · DAWN",bg:"archive",who:"narration",text:`Nobody wins. Nobody vanishes. The story refuses to provide a clean answer, and for once, that feels honest. At sunrise, the academy doors open onto a road none of you have seen before.`,ending:true}
+{id:"endopen",chapter:"Finale · The Last Heart",place:"OBSERVATORY · DAWN",bg:"archive",who:"narration",text:`Nobody wins. Nobody vanishes. The story refuses to provide a clean answer, and for once, that feels honest. At sunrise, the academy doors open onto a road none of you have seen before.`,ending:true},
+{id:"end-aurelia",chapter:"Finale · A Crown Without Chains",place:"OBSERVATORY · FIRST LIGHT",bg:"hall",who:"aurelia",text:`Aurelia lays her royal signet on the stone. “I was taught that love was something to secure. You taught me it can also be something freely given.” She chooses a future beyond the crown, and asks you to walk beside her—not behind her.`,ending:true},
+{id:"end-luna",chapter:"Finale · The Unwritten Page",place:"EAST LIBRARY · MORNING",bg:"library",who:"luna",text:`Luna opens her notebook to a blank page. For once, there are no mysterious words waiting for her. “Maybe we can write something that doesn't have to be corrected,” she says. Her hand finds yours, tentative but certain.`,ending:true},
+{id:"end-seraphina",chapter:"Finale · The Oath Rewritten",place:"NORTH COURT · SUNRISE",bg:"training",who:"seraphina",text:`Seraphina sets her practice blade aside. “I kept mistaking endurance for strength.” She offers you her hand without ceremony. The oath she makes now is not to the academy, but to a life she gets to choose.`,ending:true},
+{id:"end-fourth",chapter:"Finale · The Fourth Witness",place:"HEADMISTRESS' OFFICE · DAWN",bg:"office",who:"unknown",text:`The silver-haired woman finally writes her own name into the ledger. The ink stays. “I don't need to be the secret ending anymore,” she says. For the first time, tomorrow belongs to her.`,ending:true},
+{id:"end-found-family",chapter:"Finale · No One Erased",place:"OBSERVATORY · MORNING",bg:"archive",who:"narration",text:`The four of you refuse the academy's demand for a single winner. It takes time, difficult conversations, and honest boundaries, but the files remain open. No one is erased to make the story simpler.`,ending:true},
+{id:"end-severance",chapter:"Finale · The Door Outside",place:"ACADEMY GATES · SUNRISE",bg:"garden",who:"narration",text:`You leave the academy together, not as a perfect group but as people no longer willing to let its rules decide who deserves a future. Behind you, the gates close. This time, they sound like an ending you chose.`,ending:true},
+{id:"end-loop",chapter:"Finale · The Page Turns Back",place:"EAST ARCHIVE · 6:12 PM",bg:"archive",who:"unknown",text:`The fourth file flickers. The woman looks at you with weary recognition. “One more version,” she whispers. But the page stays blank. The loop has not been defeated; it has finally been interrupted.`,ending:true}
 ];
 const state={i:0,aff:{aurelia:0,luna:0,seraphina:0,unknown:0},trust:0,jealousy:0,flags:{},memories:[],seen:[],ending:null};
 const $=id=>document.getElementById(id);
@@ -130,12 +137,16 @@ function render(){
       b.addEventListener('click',()=>{
         if(transitionLock)return;
         apply(c.a);state.memories.push(s.id+': '+c.t);
-        if(c.n===40){
+        if(c.n>=40&&c.n<=42){
           const order=Object.keys(state.aff).sort((a,b)=>state.aff[b]-state.aff[a]);
           const top=order[0],tied=order.filter(k=>state.aff[k]===state.aff[top]);
           state.flags.winner=tied.length===1?top:(tied.includes('unknown')&&state.trust>state.jealousy?'unknown':tied[0]);
-          go(39);
-        }else go(c.n===41?40:c.n===42?41:c.n);
+          const total=Object.values(state.aff).reduce((sum,value)=>sum+value,0);
+          const choiceIndex=c.n-40;
+          const endingIndex=39+((Math.abs(total+state.trust*3-state.jealousy*2+choiceIndex*7))%10);
+          state.ending=scenes[endingIndex].id;
+          go(endingIndex);
+        }else go(c.n);
       });
       $('choices').appendChild(b);
     });
