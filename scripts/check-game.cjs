@@ -14,5 +14,7 @@ for (const target of choiceTargets) {
   const resolved = target === 40 ? 39 : target === 41 ? 40 : target === 42 ? 41 : target;
   if (!ids[resolved]) throw new Error(`Invalid choice scene index ${target} (resolves to ${resolved})`);
 }
-if (ids.length !== 42) throw new Error(`Expected 42 scenes, found ${ids.length}`);
-console.log(`Game checks passed: inline JavaScript parses; ${ids.length} scenes and all transitions are valid.`);
+if (ids.length !== 49) throw new Error(`Expected 49 scenes, found ${ids.length}`);
+const endings = [...sceneBlock[1].matchAll(/ending:true/g)].length;
+if (endings !== 10) throw new Error(`Expected 10 endings, found ${endings}`);
+console.log(`Game checks passed: inline JavaScript parses; ${ids.length} scenes, 10 endings, and all transitions are valid.`);
