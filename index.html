@@ -133,7 +133,7 @@ function render(){
         if(c.n===40){
           const order=Object.keys(state.aff).sort((a,b)=>state.aff[b]-state.aff[a]);
           const top=order[0],tied=order.filter(k=>state.aff[k]===state.aff[top]);
-          state.flags.winner=tied.length===1?top:(state.trust>0?'unknown':tied[0]);
+          state.flags.winner=tied.length===1?top:(tied.includes('unknown')&&state.trust>state.jealousy?'unknown':tied[0]);
           go(39);
         }else go(c.n===41?40:c.n===42?41:c.n);
       });
