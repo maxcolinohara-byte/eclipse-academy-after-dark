@@ -19,6 +19,8 @@ jobs:
     steps:
       - name: Checkout
         uses: actions/checkout@v4
+      - name: Validate game JavaScript and scene links
+        run: node scripts/check-game.cjs
       - name: Configure Pages
         uses: actions/configure-pages@v5
       - name: Upload site artifact
