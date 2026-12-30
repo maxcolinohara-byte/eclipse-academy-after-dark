@@ -42,6 +42,18 @@ const { chromium } = require("playwright");
       await page.reload({ waitUntil: "domcontentloaded" });
       await page.getByRole("button", { name: "Continue saved game" }).click();
       if (!(await page.locator("#toast").innerText()).includes("No valid saved story")) throw new Error("Run " + attempt + ": corrupt save was not handled safely");
+      await page.evaluate(() => localStorage.setItem("eclipse-save-v1", JSON.stringify({
+        i: 0, aff: {}, trust: 0, jealousy: 0,
+        memories: ['<img src=x onerror="window.__saveXss=1">'],
+        flags: { winner: '<img src=x onerror="window.__saveXss=2">' },
+        ending: '<img src=x onerror="window.__saveXss=3">'
+      })));
+      await page.reload({ waitUntil: "domcontentloaded" });
+      await page.getByRole("button", { name: "Continue saved game" }).click();
+      await page.getByRole("button", { name: "Memory log" }).click();
+      if (await page.locator("#modalContent img").count()) throw new Error("Run " + attempt + ": forged save markup reached the DOM");
+      if (await page.evaluate(() => window.__saveXss || false)) throw new Error("Run " + attempt + ": forged save executed script");
+      await page.locator("#closeModal").click();
       if (errors.length) throw new Error("Run " + attempt + " browser errors: " + errors.join(" | "));
       await context.close();
     }
