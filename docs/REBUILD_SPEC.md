@@ -18,7 +18,7 @@ This rebuild replaces the current single-file prototype as the production founda
 - The Fourth File (23): silver-haired, red-eyed mysterious woman; missing enrollment date and records modified from the future; secret route and meta-awareness.
 
 ## Narrative structure
-- Six chapters: Welcome to Paradise / Arrival; Three Hearts; Love Triangle; Missing Memories; Fourth Girl; Beyond the Game.
+- Ten chapters total. Chapter 1 is “A New Beginning”; Chapters 2–10 are to be developed sequentially after Chapter 1 is reviewed and approved. The earlier six-chapter outline is superseded.
 - Slow-burn individual routes. Establish meaningful one-on-one scenes and relationships before fan-service content.
 - Branching choices must produce distinct reactions and lasting consequences. Do not make every option a disguised affection gain.
 - Track affection, trust, jealousy, flags, route locks, and story memories separately. Make route and ending logic deterministic and explainable.
